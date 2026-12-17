@@ -22,6 +22,12 @@ This project implements an MVP image analysis web app with:
 - `Dockerfile`: container build for frontend + backend
 
 ## Local Development
+nvm is used to manage Node.js versions, and system may give error: '"node"' is not recognized...
+
+To enable Node.js:
+- List Node.js versions on this machine: nvm list
+- Show the currently used Node.js version: nvm current
+- Use a Node.js version: nvm use 26.15.0
 
 ### 1. Frontend setup for production (Preferred)
 This resembles the production env. A single port 8000 is used.
@@ -55,6 +61,17 @@ This dev alternative uses a 2-port approach. Frontend listens to a different por
 3. Open `http://localhost:5173`
 
 The frontend proxies `/api` requests to `http://localhost:8000` in development.
+
+## Local Demo
+Open two terminals
+- In terminal 1, go to home folder
+  - .venv\Scripts\activate
+  - uvicorn app.main:app --app-dir backend --reload --port 8000
+- In terminal 2, go to frontend folder
+  - nvm use 26.15.0
+  - npm run dev
+
+Open browser -> http://localhost:5173/
 
 ## API
 - `POST /api/analyze`
